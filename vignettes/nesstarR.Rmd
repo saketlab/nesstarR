@@ -37,7 +37,7 @@ stata_zip <- normalizePath(
 ```
 
 [NSS rounds 64, 66, and 68](https://microdata.gov.in/NADA/index.php/catalog/?page=1&sort_order=desc&ps=15) come as `.Nesstar` binaries inside `.rar` archives.
-Download them with the sister package [mospiR](https://github.com/saketkc/mospiR), extract with
+Download them with the sister package [mospiR](https://github.com/saketlab/mospiR), extract with
 `unar`, and read with nesstarR. All examples below use NSS 68th Round Type 2
 (Consumer Expenditure Survey, July 2011 - June 2012); the same steps apply to
 NSS 64 and 66.
@@ -45,8 +45,8 @@ NSS 64 and 66.
 ## Prerequisites
 
 ```{r install, eval=FALSE}
-remotes::install_github("saketkc/mospiR")
-remotes::install_github("saketkc/nesstarR")
+remotes::install_github("saketlab/mospiR")
+remotes::install_github("saketlab/nesstarR")
 ```
 
 ```{r libs}

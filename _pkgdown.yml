@@ -1,23 +1,103 @@
-url: https://saketkc.github.io/nesstarR/
+url: https://nesstarr.saketlab.org
+
+development:
+  mode: release
 
 template:
   bootstrap: 5
+  light-switch: true
+  bslib:
+    color-mode: light
+    primary:       "#2E5090"
+    base_font:     {google: "Source Sans 3"}
+    heading_font:  {google: "Source Sans 3"}
+    code_font:     {google: "JetBrains Mono"}
+    font-size-base: "1rem"
+  includes:
+    in_header: |
+      <meta name="keywords" content="NESSTAR, R package, survey microdata, binary parser, NSS, MoSPI, India, Nesstar format, census data, household survey, data export, CSV">
+      <meta name="author" content="Saket Choudhary">
+      <link rel="canonical" href="https://nesstarr.saketlab.org">
+      <meta property="og:type" content="website">
+      <meta property="og:url" content="https://nesstarr.saketlab.org">
+      <meta property="og:title" content="nesstarR — Read NESSTAR Binary Survey Data in R">
+      <meta property="og:description" content="R package to parse NESSTAR binary containers from national statistical offices. Decodes Huffman-compressed metadata, numeric and string columns into data frames, and exports to CSV.">
+      <meta property="og:site_name" content="nesstarR">
+      <meta property="og:locale" content="en_US">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="nesstarR — NESSTAR Binary Survey Data Parser for R">
+      <meta name="twitter:description" content="Parse .Nesstar binary files from MoSPI India and other statistical offices. Decode survey microdata into R data frames.">
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "nesstarR",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "description": "R package for parsing NESSTAR binary containers (.Nesstar files) distributed by national statistical offices like India's MoSPI. Decodes Huffman-compressed metadata, numeric and string columns into R data frames, exports to CSV. Handles files up to 5 GB.",
+        "author": {"@type": "Person", "name": "Saket Choudhary", "url": "https://saketlab.org"},
+        "url": "https://nesstarr.saketlab.org",
+        "downloadUrl": "https://github.com/saketlab/nesstarR",
+        "softwareVersion": "0.1.0",
+        "programmingLanguage": "R"
+      }
+      </script>
+
+home:
+  title: "nesstarR — Read NESSTAR Binary Survey Data in R"
+  description: >
+    R package to parse NESSTAR binary containers (.Nesstar files) distributed by
+    national statistical offices such as India's MoSPI for the National Sample
+    Survey (NSS). Decodes Huffman-compressed metadata, numeric and string columns
+    into R data frames, and exports datasets to CSV.
 
 navbar:
   structure:
-    left:  [intro, reference, articles]
-    right: [search, github]
+    left:  [intro, articles, reference]
+    right: [search, github, lightswitch]
   components:
+    intro:
+      text: Get Started
+      href: articles/nesstarR.html
+
+    articles:
+      text: Articles
+      menu:
+      - text: Getting started with nesstarR
+        href: articles/nesstarR.html
+
     github:
-      icon: fab fa-github
-      href: https://github.com/saketkc/nesstarR
+      icon: fab fa-github fa-lg
+      href: https://github.com/saketlab/nesstarR
       aria-label: GitHub
 
-home:
-  title: "nesstarR"
-  description: "Read and export NESSTAR binary survey data containers"
-
 articles:
-  - title: "Getting started"
+  - title: Getting started
+    navbar: ~
     contents:
       - nesstarR
+
+reference:
+  - title: Parsing
+    contents:
+      - nesstar_parse
+      - nesstar_datasets
+      - nesstar_variables
+      - nesstar_metadata
+  - title: Data access
+    contents:
+      - nesstar_read_dataset
+      - nesstar_export
+
+authors:
+  Saket Choudhary:
+    href: https://saketlab.org
+
+footer:
+  structure:
+    left: developed_by
+    right: built_with
+  components:
+    developed_by: "Developed by [Saket Choudhary](https://saketlab.org)"
+    built_with: "Built with [pkgdown](https://pkgdown.r-lib.org/)"

@@ -1,11 +1,18 @@
 # nesstarR
 
-Reads `.Nesstar` binary containers from statistical agencies like [MOSPI India](https://mospi.gov.in/) into R data frames and exports them to CSV.
+<!-- badges: start -->
+[![pkgdown](https://img.shields.io/badge/docs-nesstarr.saketlab.org-blue)](https://nesstarr.saketlab.org)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/licenses/MIT)
+<!-- badges: end -->
+
+Parses `.Nesstar` binary containers from India's MoSPI (National Sample Survey rounds 64, 66, 68) into R data frames and exports them to CSV. Also works with NESSTAR files from other statistical agencies.
+
+**Documentation:** <https://nesstarr.saketlab.org>
 
 ## Installation
 
 ```r
-devtools::install_github("saketkc/nesstarR")
+remotes::install_github("saketlab/nesstarR")
 ```
 
 ## Quick start
@@ -15,8 +22,9 @@ library(nesstarR)
 
 x <- nesstar_parse("path/to/file.Nesstar")
 x
-#> NESSTAR container: file.Nesstar
-#> 3 dataset(s)
+#> <nesstar_binary>
+#>  File      : file.Nesstar
+#>  Datasets  : 3
 
 nesstar_datasets(x)
 #>   dataset_number row_count variable_count
@@ -26,9 +34,9 @@ nesstar_datasets(x)
 
 nesstar_variables(x, dataset_number = 1)
 
-# Read a full dataset or just the columns you need
 df <- nesstar_read_dataset(x, dataset_number = 1)
-df_subset <- nesstar_read_dataset(x, dataset_number = 1, columns = c("AGE", "DISTRICT", "INCOME"))
+df_subset <- nesstar_read_dataset(x, dataset_number = 1,
+                                   columns = c("AGE", "DISTRICT", "INCOME"))
 ```
 
 ## Metadata
@@ -38,51 +46,40 @@ NESSTAR files embed Huffman-compressed XML with variable labels and category cod
 ```r
 meta <- nesstar_metadata(x)
 
-# one entry per dataset
 ds <- meta$datasets[[1]]
 ds$file_name       # original survey file name
 ds$variables[[1]]  # list(name, label, categories)
 ```
 
-Older NSS-format files lack XML blocks; `nesstar_metadata()` returns `NULL` with a warning for those.
+Older NSS-format files without XML blocks return `NULL` with a warning.
 
-## Exporting to CSV
+## Export to CSV
 
-`nesstar_export()` writes each dataset to its own CSV file. It reads 50,000 rows at a time by default, so large files don't blow up your memory:
+`nesstar_export()` writes each dataset to its own CSV file, reading 50,000 rows at a time to keep memory use low:
 
 ```r
-# All datasets, gzip-compressed (default)
 nesstar_export(x, output_dir = "./data")
 # Writes: data/file_ds1.csv.gz, data/file_ds2.csv.gz, ...
 
-# Specific datasets, plain CSV, smaller chunks
-nesstar_export(
-  x,
-  output_dir = "./data",
-  datasets   = c(1, 2),
-  compress   = FALSE,
-  chunk_size = 10000L
-)
+nesstar_export(x, output_dir = "./data",
+               datasets = c(1, 2), compress = FALSE, chunk_size = 10000L)
 ```
 
-The function returns the output file paths invisibly.
+## Functions
 
-## Reference functions
-
-| Function | What it does |
+| Function | Description |
 |---|---|
-| `nesstar_parse(path)` | Parse a `.Nesstar` file; returns a `nesstar_binary` object |
-| `nesstar_datasets(x)` | Data frame of dataset numbers, row counts, and variable counts |
-| `nesstar_variables(x, dataset_number)` | Data frame of variable names, types, and binary layout |
-| `nesstar_read_dataset(x, dataset_number, columns)` | Read one dataset into a data frame |
-| `nesstar_metadata(x)` | Decode embedded XML labels and category codes |
-| `nesstar_export(x, output_dir, ...)` | Export datasets to CSV or CSV.gz |
+| `nesstar_parse()` | Parse a `.Nesstar` file into a `nesstar_binary` object |
+| `nesstar_datasets()` | List datasets with row/variable counts |
+| `nesstar_variables()` | Variable names, types, and binary layout for a dataset |
+| `nesstar_read_dataset()` | Read one dataset into a data frame (optional column subset) |
+| `nesstar_metadata()` | Decode Huffman-compressed XML labels and category codes |
+| `nesstar_export()` | Export datasets to CSV or CSV.gz (chunked) |
 
-## Format notes
+## Binary format
 
-Two column types appear in NESSTAR containers:
+Two column types: Mode 1 (fixed-width UTF-16LE strings, returned as `character`) and Mode 5 (packed numerics from 4-bit nibbles to IEEE 754 float64, returned as `numeric`). The parser auto-detects byte order and converts all strings to UTF-8. Files up to 5 GB are supported via 40-bit offset handling.
 
-- Mode 1 (strings): fixed-width UTF-16LE fields, returned as `character`
-- Mode 5 (numerics): packed formats from 4-bit nibbles to IEEE 754 `float64`, returned as `numeric`; missing values become `NA`
+## License
 
-The parser auto-detects byte order (little-endian by default, big-endian fallback) and converts all strings to UTF-8.
+MIT

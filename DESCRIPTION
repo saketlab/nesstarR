@@ -1,12 +1,16 @@
 Package: nesstarR
 Type: Package
-Title: Read and Export NESSTAR Binary Containers
+Title: Read and Export NESSTAR Binary Survey Data Containers
 Version: 0.1.0
 Authors@R: person("Saket", "Choudhary", email = "saketkc@gmail.com",
     role = c("aut", "cre"), comment = c(ORCID = "0000-0001-5202-7633"))
-Description: Reads .Nesstar binary containers distributed by agencies doing statistical 
-    surveys (e.g. MOSPI India). Decodes compact binary and string columns into
-    R data frames and exports datasets to CSV.
+Description: Parses NESSTAR binary containers (.Nesstar files) distributed by
+    national statistical offices such as India's MoSPI for the National Sample
+    Survey (NSS). Decodes Huffman-compressed metadata, compact numeric and
+    string columns into R data frames, and exports datasets to CSV. Handles
+    files up to 5 GB with chunked reads.
+URL: https://nesstarr.saketlab.org, https://github.com/saketlab/nesstarR
+BugReports: https://github.com/saketlab/nesstarR/issues
 License: MIT + file LICENSE
 Encoding: UTF-8
 Imports:

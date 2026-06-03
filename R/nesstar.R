@@ -1,3 +1,6 @@
+#' @useDynLib nesstarR
+NULL
+
 #' Parse a NESSTAR binary container
 #'
 #' Reads the file into memory and parses the binary layout (resource index,

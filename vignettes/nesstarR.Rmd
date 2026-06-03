@@ -10,6 +10,11 @@ vignette: >
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 
+# Stata verification is memory-intensive (~3 GB peak); skip when building docs
+run_stata <- file.exists(normalizePath(
+  file.path("..", "stata", "Nss68_STATA_2012.zip"), mustWork = FALSE
+)) && !nzchar(Sys.getenv("NESSTARR_SKIP_STATA"))
+
 mospi_data <- {
   env <- Sys.getenv("MOSPI_DATA", unset = "")
   if (nzchar(env)) {
@@ -232,7 +237,7 @@ The code below loads those exports and checks that nesstarR's CSV output matches
 
 ### Unzip the Stata archive
 
-```{r stata_unzip}
+```{r stata_unzip, eval = run_stata}
 # Extract alongside the .Nesstar output to avoid exhausting /tmp on
 # space-constrained machines (the full STATA archive expands to ~1.4 GB).
 stata_dir <- file.path(output_dir, "stata_68t2")
@@ -253,7 +258,7 @@ that string and join to the STATA export filenames — a structural match that
 is independent of any data property. If the metadata names do not carry level
 numbers we fall back to matching on unique `(nrow, ncol)` pairs.
 
-```{r stata_match}
+```{r stata_match, eval = run_stata}
 library(haven)
 
 level_num <- function(s) {
@@ -403,7 +408,7 @@ sides. `haven::zap_labels()` strips value-label attributes so numeric
 columns compare as plain doubles. Each dataset is freed from memory after
 comparison to limit peak usage.
 
-```{r stata_verify}
+```{r stata_verify, eval = run_stata}
 norm_col <- function(x) toupper(gsub("[. ]+", "_", trimws(x)))
 
 strip_stata <- function(x) {

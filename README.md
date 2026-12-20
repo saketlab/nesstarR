@@ -1,5 +1,9 @@
 # nesstarR <img src="man/figures/logo.png" align="right" height="139" alt="nesstarR logo" />
 
+<!-- badges: start -->
+[![CRAN status](https://www.r-pkg.org/badges/version/nesstarR)](https://CRAN.R-project.org/package=nesstarR)
+<!-- badges: end -->
+
 nesstarR reads `.Nesstar` binary files into R data frames and writes them to CSV files.
 
 `.Nesstar` is the file format of Nesstar Publisher. Nesstar Publisher is survey documentation software from the [International Household Survey Network (IHSN)](https://www.ihsn.org/node/557). Statistical agencies, for example the [Ministry of Statistics and Programme Implementation (MoSPI), India](https://mospi.gov.in/), publish survey microdata in this format. nesstarR does not need Nesstar software.

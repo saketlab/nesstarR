@@ -11,8 +11,8 @@ Description: Reads '.Nesstar' binary files into data frames. '.Nesstar'
     Ministry of Statistics and Programme Implementation ('MoSPI', India),
     publish survey microdata in this format.
 License: MIT + file LICENSE
-URL: https://nesstarr.saketlab.org, https://github.com/saketkc/nesstarR
-BugReports: https://github.com/saketkc/nesstarR/issues
+URL: https://nesstarr.saketlab.org, https://github.com/saketlab/nesstarR
+BugReports: https://github.com/saketlab/nesstarR/issues
 Encoding: UTF-8
 Language: en-US
 Depends:
@@ -26,7 +26,7 @@ Suggests:
     rmarkdown,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
-Config/Needs/website: pkgdown, archive, saketkc/mospiR
+Config/Needs/website: pkgdown, archive, saketlab/mospiR
 VignetteBuilder: knitr
 NeedsCompilation: yes
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

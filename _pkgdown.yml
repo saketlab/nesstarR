@@ -50,7 +50,7 @@ navbar:
         href: articles/nss68.html
     github:
       icon: fab fa-github fa-lg
-      href: https://github.com/saketkc/nesstarR
+      href: https://github.com/saketlab/nesstarR
       aria-label: GitHub
 
 reference:

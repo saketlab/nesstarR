@@ -14,8 +14,8 @@ Reads '.Nesstar' binary files into data frames. '.Nesstar' is the file format of
 Useful links:
 \itemize{
   \item \url{https://nesstarr.saketlab.org}
-  \item \url{https://github.com/saketkc/nesstarR}
-  \item Report bugs at \url{https://github.com/saketkc/nesstarR/issues}
+  \item \url{https://github.com/saketlab/nesstarR}
+  \item Report bugs at \url{https://github.com/saketlab/nesstarR/issues}
 }
 
 }

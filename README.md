@@ -14,7 +14,7 @@ nesstarR reads `.Nesstar` binary files into R data frames and writes them to CSV
 install.packages("nesstarR")
 
 # Development version
-devtools::install_github("saketkc/nesstarR")
+devtools::install_github("saketlab/nesstarR")
 ```
 
 ## Quick start
